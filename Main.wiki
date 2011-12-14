@@ -1,4 +1,4 @@
-#summary One-sentence summary of this page.
+#summary Main wiki page
 
 =Resources=
   * [http://bonybrown.blogspot.com/2011_09_01_archive.html BonyBrown's blog]
