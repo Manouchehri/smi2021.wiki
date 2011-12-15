@@ -1,7 +1,7 @@
 #summary some details I've discovered about the firmware
 #labels avr,assembly,firmware
 
-= Introduction =
+= Ripping =
 
 The firmware can be ripped from any USB logfile, by using the information provided in the FirmwareUpload page.
 
@@ -24,7 +24,7 @@ You will have to convert this to a binary.
 I've made a small program to handle this, i will upload it to the tools folder, in the repository.
 If anyone knows of an easier way to do this, just step forward.
 
-----
+= Disassembly =
 
 After ripping the firmware, you should have a binary of 7502 bytes.
 This file is an AVR binary, and can be disassembled with the following:
