@@ -5,6 +5,27 @@
 
 The firmware can be ripped from any USB logfile, by using the information provided in the FirmwareUpload page.
 
+If you are using the usbsnoop log in the repository, these commands will rip out the firmware for you. (The `sed` command removes the first two lines, if you got your log from somewhere else, you will have to check usbsnoop_firmware.log, to see that every 4th line starts with 05 ff, and maybe skip the `sed` step)
+{{{
+#> grep --extended-regexp --only-matching --regexp="([0-9a-f]{2} ){15}[0-9a-f]{2}" usbsnoop.log > usbsnoop_firmware.log
+
+# This is optional
+#> sed -i '1,2d' usb_firmware.log
+
+# Remove the leading 05 ff
+#> sed -i "s/^05 ff //g" usbsnoop_firmware.log
+
+#> wc usbsnoop_firmware.log
+484  7502 22506 usbsnoop_firmware.log
+}}}
+
+And now you have a text file with 7502 hex numbers.
+You will have to convert this to a binary.
+I've made a small program to handle this, i will upload it to the tools folder, in the repository.
+If anyone knows of an easier way to do this, just step forward.
+
+----
+
 After ripping the firmware, you should have a binary of 7502 bytes.
 This file is an AVR binary, and can be disassembled with the following:
 {{{
