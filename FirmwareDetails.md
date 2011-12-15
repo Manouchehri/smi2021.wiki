@@ -21,8 +21,16 @@ If you are using the usbsnoop log in the repository, these commands will rip out
 
 And now you have a text file with 7502 hex numbers.
 You will have to convert this to a binary.
-I've made a small program to handle this, i will upload it to the tools folder, in the repository.
-If anyone knows of an easier way to do this, just step forward.
+I've made a small program to handle this, it's in the tools folder, called text2bin.
+
+To get this file to work with text2bin, you will have to run one more sed command:
+{{{
+sed -e "s/\([0-9a-f]\{2\}\)/0x\1/g" -e "s/$/,/g" -e "s/ /,/g" -i usbsnoop_firmware.log
+}}}
+
+Now, just follow the instructions in the text2bin README file!
+
+If anyone know of a simpler way to do this, please step up!
 
 = Disassembly =
 
