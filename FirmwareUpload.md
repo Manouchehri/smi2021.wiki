@@ -5,6 +5,8 @@
 The firmware is sent from host to device when a device
 with USB ID: 1c88:00007 is plugged in to the computer.
 
+More info here FirmwareDetails
+
 Before we can upload the firmware, we have to send an Control Transfer to the device. This URB must have the following options:
   * endpoint 0x80
   * request type 0xc0 (USB_DIR_IN | TYPE_VENDOR | USB_RECIP_DEVICE)
