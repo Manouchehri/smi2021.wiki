@@ -23,3 +23,8 @@ The firmware program starts at 0x19a, and the first instruction is a `NOP`.
 
 The jump instruction at offset 0x00, actualy points to the instruction after this `NOP`.
 
+----
+
+I don't know much about AVR, but it seems like the first parts of this code is setup code-added by the compiler.
+
+For example, the code between 0x1c0 and 0x1d7 is code to copy the variable part of the firmware into sdram. (Copy from 0x60 to 0x160, and paste into device sdram at 0x60 to 0x160).
