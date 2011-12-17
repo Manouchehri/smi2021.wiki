@@ -1,9 +1,9 @@
-#summary This is a summary of how the firmware upload is handeled
+#summary This is a summary of how the firmware upload is handled
 
 = Introduction =
 
 The firmware is sent from host to device when a device
-with USB ID: 1c88:00007 is plugged in to the computer.
+with USB ID: 1c88:0007 is plugged in to the computer.
 
 More info here FirmwareDetails
 
@@ -29,7 +29,7 @@ The firmware upload is done in successive Control Transfers with the following o
   * size 64
 
 Every firmware part starts with the two byte header "0x05 0xff"
-The only firmware i've seen has been 7502 bytes long, and this splits evenly into 121 packages of 62 bytes.
+The only firmware I've seen has been 7502 bytes long, and this splits evenly into 121 packages of 62 bytes.
 
 The device will respond with a 0 after every package, and after the last package, we must send two bytes with the following options:
   * endpoint 0x00
@@ -40,15 +40,15 @@ The device will respond with a 0 after every package, and after the last package
   * data 0x07 0x00
   * size 2
 
-I dont know what these two bytes represent either, but the data seems to be the same as the value field of the URB.
-In my implementation of a linux driver, i store the two bytes we receive in the first request in an _uint16_t_.
+I don't know what these two bytes represent either, but the data seems to be the same as the value field of the URB.
+In my implementation of a Linux driver, I store the two bytes we receive in the first request in an _uint16_t_.
 I then shift this value 8 bits to the left, and feed it back into both the value field and the data field of the final URB.
 
 After this last URB is sent, the OS will detect an USB disconnect, and then a reconnect with a new USB ID (usually 1c88:003c, but this id is part of the firmware, and can easily be changed).
 
 = Details discovered during research =
 
-During my research into this, I'we discovered the following:
-  * The value field of the URB is alway equal to the first byte of the data field
-  * Requests for data seems to always be sent to endpoint 0x80, while upload of data goes to enpoint 0x00
+During my research into this, I've discovered the following:
+  * The value field of the URB is always equal to the first byte of the data field
+  * Requests for data seems to always be sent to endpoint 0x80, while upload of data goes to endpoint 0x00
   * All URBs seems to have a request value of 0x01 and index value of 0
