@@ -30,7 +30,7 @@ sed -e "s/\([0-9a-f]\{2\}\)/0x\1/g" -e "s/$/,/g" -e "s/ /,/g" -i usbsnoop_firmwa
 
 Now, just follow the instructions in the text2bin README file!
 
-If anyone know of a simpler way to do this, please step up!
+If anyone knows of a simpler way to do this, please step up!
 
 = Disassembly =
 
@@ -46,11 +46,11 @@ Then there is a lot of padding, and another `JMP` instruction, followed by more 
 The variables, start at offset 0x60.
 
 At 0x84 there is a struct that contains the whole USB device description. This is the info displayed by `lsusb`  after the firmware is uploaded to the device,
-The last part of this struct is 3 Usb String descriptors, and the whole struct ends at 0x155
+The last part of this struct is 3 USB String descriptors, and the whole struct ends at 0x155
 
 The firmware program starts at 0x19a, and the first instruction is a `NOP`.
 
-The jump instruction at offset 0x00, actualy points to the instruction after this `NOP`.
+The jump instruction at offset 0x00, actually points to the instruction after this `NOP`.
 
 ----
 
