@@ -10,7 +10,7 @@
 
   * "EasyCAP Capture USB 2.0 Video Adapter with Audio" CD-ROM, model no. DC60-2021, version 3.1.
 
-  * The following programs and libraries: wine, python, git, make, gcc, libusb-1.0-0. If you are running Debian or Ubuntu, this can be accomplished with the command: {{{apt-get install wine python git build-essential libusb-1.0-0-dev}}}
+  * The following programs and libraries: wine, python, git, make, gcc, libusb-1.0-0 (and development headers). If you are running Debian or Ubuntu, this can be accomplished with the command: `apt-get install wine python git build-essential libusb-1.0-0-dev`
 
 = Introduction =
 
