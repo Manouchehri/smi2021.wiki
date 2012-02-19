@@ -14,16 +14,19 @@ Go to the directory where you want the source tree, then run `git clone https://
 = Extracting firmware =
 
   # Using wine, run `Drivers/Setup.exe`, on the EasyCAP installation CD. This should create a file named `SmiUsbGrabber3C.sys`, located in the `Program Files/Common Files/Somagic/SmiUsbGrabber3C/xp/` directory. 
-  # Run `extract_somagic_firmware` as found in the `easycap-somagic-linux/extract_somagic_firmware` directory, for example: `sudo ./extract_somagic_firmware ~/.wine/drive_c/Program\ Files/Common\ Files/Somagic/SmiUsbGrabber3C/xp/SmiUsbGrabber3C.sys /lib/firmware`. Now you should have the file `/lib/firmware/somagic_firmware.bin`
+  # Change to the `easycap-somagic-linux/tools/extract-somagic-firmware` directory.
+  # Run `make`
+  # Run `cp ~/.wine/drive_c/Program\ Files/Common\ Files/Somagic/SmiUsbGrabber3C/xp/SmiUsbGrabber3C.sys .`
+  # Run `sudo ./extract-somagic-firmware SmiUsbGrabber3C.sys`, which creates `/lib/firmware/somagic_firmware.bin`.
 
 = Compiling user space programs =
 
   # Change to the `easycap-somagic-linux/user` directory.
-  # Run `make && sudo make install`
+  # Run `make && sudo make install`.
 
 = Performing user space capture = 
   
   # Plug in the EasyCAP device.
   # Run `somagic-init` to initialize the EasyCAP device, which changes its USB id. If there is no output, initialization was successful. However, to manually verify whether initialization was successful, re-run `somagic-init` or check `lsusb` for the new id "1c88:003c Somagic, Inc".
   # Activate your video source and ensure video is connected, either via CVBS (composite) or S-VIDEO.
-  # ...
+  # Run `man somagic-capture` for usage examples.
