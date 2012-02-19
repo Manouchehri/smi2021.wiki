@@ -2,7 +2,7 @@
 
 = Prerequisites =
 
-  * GNU/Linux with the following programs and libraries installed: wine, python, git, make, gcc, libusb-1.0-0 (and development headers), mplayer, lsusb (optional). If you are running Debian or Ubuntu, this can be accomplished with the command: `apt-get install wine python git build-essential libusb-1.0-0-dev mplayer lsusb`
+  * GNU/Linux with the following programs and libraries installed: wine, git, make, gcc, libusb-1.0-0 (and development headers), libgcrypt11 (and development headers), mplayer, lsusb (optional). If you are running Debian or Ubuntu, that can all be installed by running the following command as root: `apt-get install wine git build-essential libusb-1.0-0-dev libgcrypt11-dev mplayer lsusb`
   * USB 2.0 capable USB port. USB 1.1 will not work (it's too slow).
   * Somagic variant of the EasyCAP. To determine that: plug in the EasyCAP, run `lsusb`, and verify "1c88:0007 Somagic, Inc."
   * _EasyCAP Capture USB 2.0 Video Adapter with Audio_ installation CD-ROM, model no. DC60-2021, version 3.1.
