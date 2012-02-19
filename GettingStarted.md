@@ -3,7 +3,7 @@
 = Prerequisites =
 
   * GNU/Linux with the following programs and libraries installed: wine, python, git, make, gcc, libusb-1.0-0 (and development headers), mplayer, lsusb (optional). If you are running Debian or Ubuntu, this can be accomplished with the command: `apt-get install wine python git build-essential libusb-1.0-0-dev mplayer lsusb`
-  * USB 2.0 capable USB port. USB 1.1 will not work (too slow).
+  * USB 2.0 capable USB port. USB 1.1 will not work (it's too slow).
   * Somagic variant of the EasyCAP. To determine that: plug in the EasyCAP, run `lsusb`, and verify "1c88:0007 Somagic, Inc."
   * _EasyCAP Capture USB 2.0 Video Adapter with Audio_ installation CD-ROM, model no. DC60-2021, version 3.1.
 
@@ -17,7 +17,7 @@ Go to the directory where you want the source tree, then run `git clone https://
   # Change to the `easycap-somagic-linux/tools/extract-somagic-firmware` directory.
   # Run `make`
   # Run `cp ~/.wine/drive_c/Program\ Files/Common\ Files/Somagic/SmiUsbGrabber3C/xp/SmiUsbGrabber3C.sys .`
-  # Run `sudo ./extract-somagic-firmware SmiUsbGrabber3C.sys`, which creates `/lib/firmware/somagic_firmware.bin`.
+  # Run `sudo ./extract-somagic-firmware SmiUsbGrabber3C.sys`, to create `/lib/firmware/somagic_firmware.bin`.
 
 = Compiling user space programs =
 
@@ -29,4 +29,4 @@ Go to the directory where you want the source tree, then run `git clone https://
   # Plug in the EasyCAP device.
   # Run `somagic-init` to initialize the EasyCAP device, which changes its USB id. If there is no output, initialization was successful. However, to manually verify whether initialization was successful, re-run `somagic-init` or check `lsusb` for the new id "1c88:003c Somagic, Inc".
   # Activate your video source and ensure video is connected, either via CVBS (composite) or S-VIDEO.
-  # Run `man somagic-capture` for usage examples.
+  # Choose and run a usage example from `man somagic-capture`
