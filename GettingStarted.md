@@ -28,5 +28,5 @@ Go to the directory where you want the source tree, then run "`git clone https:/
   
   # Plug in the EasyCAP device.
   # Run "`somagic-init`" to initialize the EasyCAP device, which changes its USB id. If there is no output, initialization was successful. However, to manually verify whether initialization was successful, re-run "`somagic-init`" or check "`lsusb`" for the new id "`1c88:003c Somagic, Inc`" (EasyCAP DC60) or "`1c88:003e Somagic, Inc`" (EasyCAP002).
-  # Activate your video source and ensure video is connected, either via CVBS (composite) or S-VIDEO (EasyCAP DC60), or via 1, 2, 3, 4 (EasyCAP002).
+  # Activate your video source and ensure video is connected, either via CVBS (composite) or S-VIDEO (EasyCAP DC60), or via "2" (EasyCAP002).
   # Choose and run a usage example from "`man somagic-capture`".
