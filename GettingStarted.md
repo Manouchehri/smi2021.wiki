@@ -14,10 +14,10 @@ Go to the directory where you want the source tree, then run "`git clone https:/
 = Extracting firmware =
 
   # Using wine, run "`Drivers/Setup.exe`", on the EasyCAP installation CD. This should create a file named either "`Program Files/Common Files/Somagic/SmiUsbGrabber3C/xp/SmiUsbGrabber3C.sys`" for the EasyCAP DC60 or "`Program Files/Common Files/Somagic/SmiUsbGrabber3E/xp/SmiUsbGrabber3E.sys`" for the EasyCAP002. 
-  # Change to the "`easycap-somagic-linux/tools/extract-somagic-firmware`" directory.
+  # Change to the "`easycap-somagic-linux/tools/somagic-extract-firmware`" directory.
   # Run "`make`".
   # For the EasyCAP DC60, run "`cp ~/.wine/drive_c/Program\ Files/Common\ Files/Somagic/SmiUsbGrabber3C/xp/SmiUsbGrabber3C.sys .`" or for the EasyCAP002, run "`cp ~/.wine/drive_c/Program\ Files/Common\ Files/Somagic/SmiUsbGrabber3E/xp/SmiUsbGrabber3E.sys .`"
-  # Run "`sudo ./extract-somagic-firmware SmiUsbGrabber3C.sys`", to create "`/lib/firmware/somagic_firmware.bin`".
+  # Run "`sudo ./somagic-extract-firmware SmiUsbGrabber3C.sys`", to create "`/lib/firmware/somagic_firmware.bin`".
 
 = Compiling user space programs =
 
