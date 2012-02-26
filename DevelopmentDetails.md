@@ -13,13 +13,14 @@ Several ports are mentioned in the firmware, and this is a list of the ports we 
 
 _the numbers in parenthesis is the ram address of the port_
 
-*AVR PortA* - The SAA7113 Seems to be attached to this Port.
+*AVR PortA* - Both SAA7113 & CS5340 Seems to be attached to this Port.
  * PortA Data direction register = 0x1a (0x3a)
  * PortA Data register = 0x1b (0x3b)
+ * If we set Bit7 of the data register & data dir. register. we cannot receive any audio from the CS5340
 
-*AVR PortC* - The CS5340 Seems to be attached to this Port.
- * PortC Data direction register = 0x14 (0x34)
- * PortC Data register = 0x15 (0x35)
-
-
-
+*Port 0x1740* - The CS5340 Seems to be attached to this Port.
+Tested settings:
+ * 0x00, we cannot get any audio from the device
+ * 0x05 (0000 0101) = Signed16Bit - LittleEndian - Mono@48kHz from Left channel
+ * 0x07 (0000 0111) = Signed16Bit - LittleEndian - Mono@48kHz from Rigth channel
+ * 0x1d (0001 1101) = Signed32Bit - LittleEndian - Stereo@48kHz
