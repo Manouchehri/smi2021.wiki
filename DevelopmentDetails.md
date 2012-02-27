@@ -16,7 +16,9 @@ _the numbers in parenthesis is the ram address of the port_
 *AVR PortA* - Both SAA7113 & CS5340 Seems to be attached to this Port.
  * PortA Data direction register = 0x1a (0x3a)
  * PortA Data register = 0x1b (0x3b)
- * If we set Bit7 of the data register & data dir. register. we cannot receive any audio from the CS5340
+ * If we set Bit7 of the data register we receive noise from the CS5340
+ * It's important that Bit7 Of the data direction register is Set. This makes the pin an output. We cannot get high quality sound without that bit set.
+
 
 *Port 0x1740* - The CS5340 Seems to be attached to this Port.
 Tested settings:
