@@ -2,7 +2,7 @@
 
 = Somagic SMI2021CBE =
 
-The Somagic SMI2021CBE Chip is handling all usb transfers between the device and the host computer.
+The Somagic SMI2021CBE chip handles all USB transfers between the device and the host computer.
 
 This chip is programmed with AVR assembly.
 
@@ -11,7 +11,7 @@ We have tried to disassemble the firmware to get a better idea about the inner w
 == AVR - Ports ==
 Several ports are mentioned in the firmware, and this is a list of the ports we have figured out.
 
-_the numbers in parenthesis is the ram address of the port_
+_The number in parenthesis is the RAM address of the port_
 
 *AVR PortA* - Both SAA7113 & CS5340 Seems to be attached to this Port.
  * PortA Data direction register = 0x1a (0x3a)
