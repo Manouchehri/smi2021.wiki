@@ -1,4 +1,4 @@
-#summary Step-by-step guide to using your Somagic EasyCAP DC60 under Linux
+#summary Step-by-step guide to using your Somagic EasyCAP under Linux
 
 = Table of contents =
 
