@@ -1,5 +1,9 @@
 #summary Step-by-step guide to using your Somagic EasyCAP DC60 under Linux
 
+= Table of contents =
+
+<wiki:toc max_depth="2" />
+
 = Prerequisites =
 
   * GNU/Linux. 
