@@ -7,7 +7,7 @@
   * Somagic variant of the EasyCAP. To determine that: plug in the EasyCAP, run "`lsusb`", and verify "`1c88:0007 Somagic, Inc.`"
   * _EasyCAP USB 2.0 Video Adapter with Audio_ or _EasyCAP002 4-Channel USB 2.0 DVR_ installation CD-ROM.
 
-= Downloading official releases =
+= Downloading and installing official releases =
 Go to the [http://code.google.com/p/easycap-somagic-linux/downloads/list Downloads] tab, and select the appropriate file for your system. Install Debian packages with "`dpkg -i FILENAME.deb`". Or, unpack, build, and install source packages with "`tar xvf FILENAME.tar.gz`", then change to the source directory and run "`make && sudo make install`". See the README file for additional instructions.
 
 = Downloading git sources =
