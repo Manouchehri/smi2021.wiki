@@ -51,13 +51,13 @@ Go to the [http://code.google.com/p/easycap-somagic-linux/downloads/list Downloa
 
 = Extracting firmware =
 
-  # Using wine, run "`Drivers/Setup.exe`", on the EasyCAP installation CD. This should create a file named either "`Program Files/Common Files/Somagic/SmiUsbGrabber3C/xp/SmiUsbGrabber3C.sys`" for the EasyCAP DC60 or "`Program Files/Common Files/Somagic/SmiUsbGrabber3E/xp/SmiUsbGrabber3E.sys`" for the EasyCAP002. 
-  # For the EasyCAP DC60, run "`cp ~/.wine/drive_c/Program\ Files/Common\ Files/Somagic/SmiUsbGrabber3C/xp/SmiUsbGrabber3C.sys SmiUsbGrabber.sys`" or for the EasyCAP002, run "`cp ~/.wine/drive_c/Program\ Files/Common\ Files/Somagic/SmiUsbGrabber3E/xp/SmiUsbGrabber3E.sys SmiUsbGrabber.sys`"
+  # Using wine, run "`Drivers/Setup.exe`", on the EasyCAP installation CD. For the EasyCAP DC60, this should create a file named "`Program Files/Common Files/Somagic/SmiUsbGrabber3C/xp/SmiUsbGrabber3C.sys`". For EasyCAP002 this should create a file named either "`Program Files/Common Files/Somagic/SmiUsbGrabber3E/xp/SmiUsbGrabber3E.sys`" or "`Program Files/Common Files/Somagic/SmiUsbGrabber3F/xp/SmiUsbGrabber3F.sys`". 
+  # Run "`cp ~/.wine/drive_c/Program\ Files/Common\ Files/Somagic/SmiUsbGrabber3*/xp/SmiUsbGrabber3*.sys SmiUsbGrabber.sys`".
   # Run "`sudo somagic-extract-firmware SmiUsbGrabber.sys`", to create "`/lib/firmware/somagic_firmware.bin`".
 
 = Performing user space capture = 
   
   # Plug in the EasyCAP device.
-  # Run "`somagic-init`" to initialize the EasyCAP device, which changes its USB id. If there is no output, initialization was successful. However, to manually verify whether initialization was successful, re-run "`somagic-init`" or check "`lsusb`" for the new id "`1c88:003c Somagic, Inc`" (EasyCAP DC60) or "`1c88:003e Somagic, Inc`" (EasyCAP002). You can also run "`somagic-capture --test-only`" and check for a return code of 0. 
+  # Run "`somagic-init`" to initialize the EasyCAP device, which changes its USB id. If there is no output, initialization was successful. However, to manually verify whether initialization was successful, re-run "`somagic-init`" or check "`lsusb`" for the new id "`1c88:003c Somagic, Inc`" (EasyCAP DC60), "`1c88:003e Somagic, Inc`" (EasyCAP002), or "`1c88:003f Somagic, Inc`" (EasyCAP002). You can also run "`somagic-capture --test-only`" and check for a return code of 0 with "`echo $?`". 
   # Activate your video source and ensure video is connected, either via CVBS (composite) or S-VIDEO (EasyCAP DC60), or via "2" (EasyCAP002).
   # Choose and run a usage example from "`man somagic-capture`".
