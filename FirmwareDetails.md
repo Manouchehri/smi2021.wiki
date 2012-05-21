@@ -1,4 +1,4 @@
-#summary some details I've discovered about the firmware
+#summary Firmware details and analysis for DC60
 #labels avr,assembly,firmware
 
 = Ripping =
