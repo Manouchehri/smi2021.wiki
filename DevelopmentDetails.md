@@ -1,4 +1,4 @@
-#summary This page contains some general information about stuff we have descovered about the device.
+#summary This page contains general information about what has been discovered about the DC60 device.
 
 = Somagic SMI2021CBE =
 
