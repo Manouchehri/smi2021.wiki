@@ -5,8 +5,12 @@
 <wiki:toc max_depth="2" />
 
 = EasyCAP DC60 =
-http://lh4.googleusercontent.com/-9Ph65Hq-z7o/T7nPkL2hqQI/AAAAAAAADTY/y5UV7nVxuZQ/s865/2012-05-20+16.00.19.jpg
-https://lh5.googleusercontent.com/-4Z84ZRb3CsU/T7nPvsJK98I/AAAAAAAADTg/fq3AXVDgE7U/s865/2012-05-20+16.01.38.jpg
+http://lh5.googleusercontent.com/-HLOwPRkmw5k/T7qfFdgy0GI/AAAAAAAADUY/tl62vLUTXWc/s0-d/2012-05-21%2B12.51.26.jpg
+http://lh6.googleusercontent.com/-ZrQYqJrOGmA/T7qfMRkrIXI/AAAAAAAADUU/Nx2y8G33f7s/s0-d/2012-05-21%2B12.56.33.jpg
+http://lh4.googleusercontent.com/-PXzbIh6kQb0/T7qe8fYXHTI/AAAAAAAADT8/lOD58vvuwtY/s865/2012-05-21%2B12.48.53.jpg
+http://lh6.googleusercontent.com/-lD3DD_4oh5I/T7qeyPGpkAI/AAAAAAAADUo/7tBfAxM0bKI/s0-d/2012-05-21%2B12.46.14.jpg
+http://lh3.googleusercontent.com/-9Ph65Hq-z7o/T7nPkL2hqQI/AAAAAAAADUg/dscKlDhz0Mc/s0-d/2012-05-20%2B16.00.19.jpg
+http://lh3.googleusercontent.com/-4Z84ZRb3CsU/T7nPvsJK98I/AAAAAAAADUk/urYDsVvlSBo/s1149/2012-05-20%2B16.01.38.jpg
 
 = EasyCAP002 =
 http://dl.dropbox.com/u/76933826/easycap_cover1.JPG
