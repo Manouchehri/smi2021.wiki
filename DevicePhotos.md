@@ -22,3 +22,4 @@ http://dl.dropbox.com/u/76933826/easycap_bottom2.JPG
 
 = EasyCAP "3F" =
 http://www.vakind.info/pic/galleries/fighters/ft/21989-1.jpg
+http://tnypic.net/a284b.jpg
