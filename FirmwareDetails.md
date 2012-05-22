@@ -63,7 +63,7 @@ The main firmware program starts at 0x19c. Program description:
 || Start || End || Description ||
 || 0x19c || 0x1a3 || Set the stack pointer to memory address 0x0fff. ||
 || 0x1a4 || 0x1ab || Set contents of memory address 0x0fbf to 0xaa. ||
-|| 0x1ac || 0x1bd || Zero contents of memory addresses 019c to 02f2. ||
+|| 0x1ac || 0x1bd || Zero contents of memory addresses 0x019c to 0x02f2. ||
 || 0x1be || 0x1bf || Set contents of memory address 0x02f3 to 0xaa. ||
 || 0x1c0 || 0x1d7 || Copy the firmware data area from firmware offsets 0x60 to 0x19b into device SRAM memory addresses 0x60 to 0x19b. ||
 || 0x1d8 || 0x1db || Subroutine call to offset 0x866. ||
