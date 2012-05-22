@@ -40,8 +40,16 @@ This file is an AVR binary, and can be disassembled with the following:
 avr-objdump -b binary -m avr -EL -D somagic_firmware.bin > somagic_firmware.asm
 }}}
 
-The first 4 bytes is an AVR `JMP` instruction, that jumps to 0x19c.
-Then there is a lot of padding, and another `JMP` instruction, followed by more padding.
+AVR notes:
+X = r27:r26
+Y = r29:r28
+Z = r31:r30
+stack pointer = 0x3e:0x3d
+
+----
+
+The first 4 bytes are an AVR `JMP` instruction that jumps to 0x19c.
+Then there is a lot of padding, and an unreachable `JMP` instruction, followed by more padding.
 
 The variables start at offset 0x60.
 
@@ -50,8 +58,21 @@ The last part of this struct is 3 USB String descriptors, and the whole struct e
 
 The main firmware program starts at 0x19c.
 
-----
+The code between 0x19c and 0x1a3 sets the stack pointer to memory address 0x0fff.
+The code between 0x1a4 and 0x1ab sets memory address 0x0fbf to 0xaa.
+The code between 0x1ac and 0x1bd zeroes memory addresses 019c to 02f2.
+The code between 0x1be and 0x1bf sets memory address 0x02f3 to 0xaa.
+The code between 0x1c0 and 0x1d7 copies the variable part of the firmware into SRAM. Copies from 0x60 to 0x19b, and pastes into device SRAM at 0x60 to 0x19b.
+The code between 0x1d8 and 0x1db is a subroutine call to offset 0x866.
+The code between 0x1dc and 0x1dd performs an infinite loop.
 
-I don't know much about AVR, but it seems like the first parts of this code is setup code-added by the compiler.
-
-For example, the code between 0x1c0 and 0x1d7 is code to copy the variable part of the firmware into sram. (Copy from 0x60 to 0x19b, and paste into device sram at 0x60 to 0x19b).
+= Unreachable Code =
+There appear to be several blocks of unreachable code:
+0x2c - 0x2f
+0xa50 - 0xa6f
+0xccc - 0xce3
+0x1212 - 0x1215
+0x122e - 0x1279
+0x12da - 0x12fd
+0x1c62 - 0x1c69
+0x1c9e - 0x1ca3
