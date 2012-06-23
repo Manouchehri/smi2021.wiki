@@ -5,6 +5,8 @@
 <wiki:toc max_depth="2" />
 
 = EasyCAP DC60 =
+Status: somagic-init works, somagic-capture works.
+
 http://lh5.googleusercontent.com/-HLOwPRkmw5k/T7qfFdgy0GI/AAAAAAAADUY/tl62vLUTXWc/s0-d/2012-05-21%2B12.51.26.jpg
 http://lh6.googleusercontent.com/-ZrQYqJrOGmA/T7qfMRkrIXI/AAAAAAAADUU/Nx2y8G33f7s/s0-d/2012-05-21%2B12.56.33.jpg
 http://lh4.googleusercontent.com/-PXzbIh6kQb0/T7qe8fYXHTI/AAAAAAAADT8/lOD58vvuwtY/s865/2012-05-21%2B12.48.53.jpg
@@ -13,6 +15,8 @@ http://lh3.googleusercontent.com/-9Ph65Hq-z7o/T7nPkL2hqQI/AAAAAAAADUg/dscKlDhz0M
 http://lh3.googleusercontent.com/-4Z84ZRb3CsU/T7nPvsJK98I/AAAAAAAADUk/urYDsVvlSBo/s1149/2012-05-20%2B16.01.38.jpg
 
 = EasyCAP002 =
+Status: somagic-init works, somagic-capture works, but does not provide full device functionality.
+
 http://dl.dropbox.com/u/76933826/easycap_cover1.JPG
 http://dl.dropbox.com/u/76933826/easycap_cover2.JPG
 http://dl.dropbox.com/u/76933826/easycap_top1.JPG
@@ -21,5 +25,7 @@ http://dl.dropbox.com/u/76933826/easycap_bottom1.JPG
 http://dl.dropbox.com/u/76933826/easycap_bottom2.JPG
 
 = EzCAP3104 =
+Status: somagic-init works, somagic-capture does not work.
+
 http://www.vakind.info/pic/galleries/fighters/ft/21989-1.jpg
 http://tnypic.net/a284b.jpg
