@@ -17,12 +17,12 @@ Go to the [http://code.google.com/p/easycap-somagic-linux/downloads/list Downloa
 
 == somagic-capture Debian package ==
 
-  # Install dependencies and suggested packages with "`apt-get install libusb-1.0-0 libgrypt11 mplayer usbutils`". 
+  # Install dependencies and suggested packages with "`apt-get install libusb-1.0-0 libgcrypt11 mplayer usbutils`". 
   # Install the Debian package with "`dpkg -i somagic-easycap_`_VERSION_`_`_ARCH_`.deb`". 
 
 == somagic-capture-tools Debian package ==
 
- # Install dependencies and suggested packages with "`apt-get install libgrypt11 wine`".
+ # Install dependencies and suggested packages with "`apt-get install libgcrypt11 wine`".
  # Install the Debian package with "`dpkg -i somagic-easycap-tools_`_VERSION_`_`_ARCH_`.deb`". 
 
 == somagic-capture source package ==
