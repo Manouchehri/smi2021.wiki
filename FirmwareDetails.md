@@ -128,7 +128,7 @@ Upon receiving our usb packet, we assume this state to be *0x00*.
 
 The current state is checked at *0xdf7* if the current state is *0x00*, the device will jump to *0xdfc*. Here the device does the first actual check to see if it has received any usb data. This is done by checking *Bit 7* of *Port 0x1518*. If this bit is *CLEAR*, the function will return to the mainloop after some cleanup.
 
-Now, after we have sent our data, this bit will be *SET*, and the device will continue at *0xe04*. After loading register *r16*,*r17* with the magic number _0x0008_, and register *r18*,*r19* with _0x02d8_ we call function *0x1116*.
+Now, after we have sent our data, this bit will be *SET*, and the device will continue at *0xe04*. After loading register *`r16`*,*`r17`* with the magic number _0x0008_, and register *`r18`*,*`r19`* with _0x02d8_ we call function *0x1116*.
 
 === 0x1116 ===
 This function takes the two 16 bit numbers as arguments, and copy *r16*,*r17*(_8_) bytes of data from address *0x2000* to the address pointed at by *r18*,*r19* (_0x02d8_).
@@ -142,7 +142,7 @@ The data we are copying is the whole `URB Setup` struct that we received from th
 
 Back at the usb handler function at *0xe0e*, we *CLEAR Bit 7* of *Port 0x1518* to notify the usb controller that we have handled the request.
 
-I'm not sure what to make of the data between *0xe18* and *0xe29*, we check the value in *0x02e9*, and if it's _1_, we *CLEAR Bit 7* of *Port 0x151C*. I do suspect that *0x151C[7]* is USB-OUT Data Register, and by *CLEARING* it, we tell the hardware that there is no valid data on the bus.
+I'm not sure what to make of the data between *0xe18* and *0xe29*, we check the value in *0x02e9*, and if it's _1_, we *CLEAR Bit 7* of *Port 0x151C*. I do suspect that *0x151C`[7]`* is USB-OUT Data Register, and by *CLEARING* it, we tell the hardware that there is no valid data on the bus.
 
 Anyhow, at *0xe2a* we begin to parse the received `URB Setup` struct.
 
