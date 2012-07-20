@@ -70,9 +70,8 @@ The main firmware program starts at 0x19c. Program description:
 || 0x1dc || 0x1dd || Tight loop. Due to an endless loop at 0x8aa to 0x91d, the code at 0x91e to 0x921 that returns from the 0x866 subroutine is unreachable, thus this code is also unreachable. ||
 
 = Unreachable Code =
-_I've not looked to deep into this, but i don't think all this is unreachable parts of the code. I know some of the functions are interrupt handlers, and some of the infinite loops are waiting for data or other hardware related actions
-
--jonarne July 20. 2012_ 
+  _I've not looked to deep into this, but i don't think all this is unreachable parts of the code. I know some of the functions are interrupt handlers, and some of the infinite loops are waiting for data or other hardware related actions
+  -jonarne July 20. 2012_ 
 
 There appear to be several blocks of unreachable code:
 || Start || End ||
@@ -89,3 +88,62 @@ There appear to be several blocks of unreachable code:
 || 0x1c62 || 0x1c69 ||
 || 0x1c9e || 0x1ca3 ||
 || 0x1d08 || 0x1d25 ||
+
+= A smal example of what the firmware does upon receiving usb data =
+_This is based on the disassembly of the firmware for the DC60 Firmware_
+
+Let's assume the we send this usb packet from the host computer:
+
+(This is part of a Wireshark capture, we send theese two bytes to the device just before we start capturing video)
+<pre>
+   URB setup
+        bmRequestType: 0x40
+            0... .... = Direction: Host-to-device
+            .10. .... = Type: Vendor (0x02)
+            ...0 0000 = Recipient: Device (0x00)
+        bRequest: 1
+        wValue: 0x0001
+        wIndex: 0
+        wLength: 2
+    Leftover Capture Data: 0105
+
+ 0000  00 4f a0 7f 00 88 ff ff 53 02 00 4e 02 00 00 00   .O......S..N....
+0010  e8 78 dc 4e 00 00 00 00 ce 6d 01 00 8d ff ff ff   .x.N.....m......
+0020  02 00 00 00 02 00 00 00 40 01 01 00 00 00 02 00   ........@.......
+0030  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0040  01 05
+</pre>
+
+The `URB Setup` is a defined standard of the USB Protocol
+
+=== Mainloop ===
+In my research, I've come to the conclusion that the main event loop of the device is looping from *0x8aa* to *0x91d*.
+In this loop at *0x8ca* we find "`call 0xdde`".
+
+=== 0xdde ===
+*0xdde* seems to be the basic usb handler in the device.
+
+The usb handler function seems to be operating like a _state-machine_, and the current state is stored in *0x0073*.
+Upon receiving our usb packet, we assume this state to be *0x00*.
+
+The current state is checked at *0xdf7* if the current state is *0x00*, the device will jump to *0xdfc*. Here the device does the first actual check to see if it has received any usb data. This is done by checking *Bit 7* of *Port 0x1518*. If this bit is *CLEAR*, the function will return to the mainloop after some cleanup.
+
+Now, after we have sent our data, this bit will be *SET*, and the device will continue at *0xe04*. After loading register *r16*,*r17* with the magic number _0x0008_, and register *r18*,*r19* with _0x02d8_ we call function *0x1116*.
+
+=== 0x1116 ===
+This function takes the two 16 bit numbers as arguments, and copy *r16*,*r17*(_8_) bytes of data from address *0x2000* to the address pointed at by *r18*,*r19* (_0x02d8_).
+
+The data we are copying is the whole `URB Setup` struct that we received from the host, so a part of the device memory should look like this when this function returns:
+||`bmRequestType`||`bRequest`||`wValue(LOW)`||`wValue(HIGH)`||`wIndex(LOW)`||`wIndex(HIGH)`||`wLength(LOW)`||`wLength(HIGH)`||
+||0x02d8||0x02d9||0x02da||0x02db||0x02dc||0x02dd||0x02de||0x02df||
+||  0x40||  0x01||  0x01||  0x00||  0x00||  0x00||  0x02||  0x00||
+
+  _notice that there are several 16Bit numbers in this struct_
+
+Back at the usb handler function at *0xe0e*, we *CLEAR Bit 7* of *Port 0x1518* to notify the usb controller that we have handled the request.
+
+I'm not sure what to make of the data between *0xe18* and *0xe29*, we check the value in *0x02e9*, and if it's _1_, we *CLEAR Bit 7* of *Port 0x151C*. I do suspect that *0x151C[7]* is USB-OUT Data Register, and by *CLEARING* it, we tell the hardware that there is no valid data on the bus.
+
+Anyhow, at *0xe2a* we begin to parse the received `URB Setup` struct.
+
+  To be continued -jonarne - 2012.06.20
