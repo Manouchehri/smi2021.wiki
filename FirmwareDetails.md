@@ -70,6 +70,10 @@ The main firmware program starts at 0x19c. Program description:
 || 0x1dc || 0x1dd || Tight loop. Due to an endless loop at 0x8aa to 0x91d, the code at 0x91e to 0x921 that returns from the 0x866 subroutine is unreachable, thus this code is also unreachable. ||
 
 = Unreachable Code =
+_I've not looked to deep into this, but i don't think all this is unreachable parts of the code. I know some of the functions are interrupt handlers, and some of the infinite loops are waiting for data or other hardware related actions
+
+-jonarne July 20. 2012_ 
+
 There appear to be several blocks of unreachable code:
 || Start || End ||
 || 0x2c || 0x2f ||
