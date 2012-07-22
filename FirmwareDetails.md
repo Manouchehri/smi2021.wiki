@@ -145,7 +145,7 @@ Back at the usb handler function at *0xe0e*, we *CLEAR Bit 7* of *Port 0x1518* t
 I'm not sure what to make of the data between *0xe18* and *0xe29*, we check the value in *0x02e9*, and if it's _1_, we *CLEAR Bit 7* of *Port 0x151C*. I do suspect that *0x151C`[7]`* is USB-OUT Data Register, and by *CLEARING* it, we tell the hardware that there is no valid data on the bus.
 
 Anyhow, at *0xe2a* we begin to parse the received `URB Setup` struct.
-At this point, we must concentrate on the two first bytes of this struct. The remaining 6 bytes might have different meanings depending of what kind of usb message this is.
+At this point, we can only rely on the two first bytes of this struct. The remaining 6 bytes might have different meanings depending of what kind of usb message this is.
 
 The firmware first looks at the bmRequestType which is a bit-map. First we mask *Bit 5 & Bit 6*, this tells us what type of request this is.
 The possible values are:
@@ -154,7 +154,7 @@ The possible values are:
 
 The message we send from the host, is - as we can clearly see - of type "`Vendor`". This causes the firmware to skip the break instruction at *0xe32*, and continue executing at *0xe34*.
 
-We now check *Bit 7* to see if the host is trying to send data to the device, or if the host is asking the device to send data back. If the bit is *SET*, the message is of type "Device to Host", and if it's *CLEAR* the message is "Host to Device". And as we clearly can see in the printout above, this message is of type "`Host-to-Device`". This causes the firmware to take the jump at *0xe3a*, and we will end up at *0xe42* with a call to a function at *0x3c2*.
+We now check *Bit 7* to see if the host is trying to send data to the device, or if the host is asking the device to send data back. If the bit is *SET*, the message is of type "Device to Host", and if it's *CLEAR* the message is "Host to Device". We can again see in the printout above that this message is of type "`Host-to-Device`", and this causes the firmware to take the jump at *0xe3a*, and we will end up at *0xe42* with a call to a function at *0x3c2*.
 
 === 0x3c2 ===
 This is a rather short function, which spans only 20 lines of assembly, and return at *0x3fe*.
@@ -162,9 +162,18 @@ This is a rather short function, which spans only 20 lines of assembly, and retu
 The function is used to setup some internal structs for the further processing of the received URB.
 It will:
   * Load *0x02ec* & *0x02ed* as pointer to the address _0x01c5_, this address will later contain the main data part of the URB recieved from the host.
-  * Load *0x02f0* & *0x02f1* with the "`wLength`" value of the `URB Setup` struct. That is, the data currently stored in *0x02de* & *0x02df*.
-  * Load *0x02ee* & *0x02ef* with _0x0000_. (I'm not sure why atm.)
+  * Load *0x02f0* & *0x02f1* with the "`wLength`" value of the `URB Setup` struct. That is, the value currently stored in *0x02de* & *0x02df*, and is the size of the data expected to be loaded into *0x01c5*
+  * Load *0x02ee* & *0x02ef* with _0x0000_. (I've not figured out why yet.)
   * Load *0x0072* with _0x00_. (Don't know why this is either.)
-  * Finaly, it will load *0x0073* with _0x02_, and this is the current state of the main Urb parser function, and state _0x02_ is telling the parser that it's parsing a "Host-to-Device" URB
+  * Finaly, it will change *0x0073* (which is the current state of the URB parser function) to _0x02_, telling the parser that it's parsing a "Host-to-Device" URB
 
-When the function returns, the firmware will jump straight to *0xece*.
+When the function returns, the firmware will execute the jump instruction at *0xe46* and jump to *0xece* to check if the current state is _0x05_ (I'm not sure what this state is, but i suspect it is set if the device needs more data from the host before it can continue).
+
+Well, as we just set the state to _0x02_, we can assume that the firmware will take the jump at *0xed4*, and we will end up at *0xeec*.
+Here we check to see if the state is _0x04_ which is only set if there is something wrong. If the state was _0x04_ the function would do some cleanup, and then return.
+
+Well, we are still at state _0x02_, so we will take the jump at *0xef2*, and get to the check at *0xefa*. Here we check if the state is _0x01_, which we know it's not, so we end up at *0x1012*. We see that the state is _0x02_, and this takes us to *0x101c*.
+
+  22. July 2012
+  To be continued
+  --Jonarne
