@@ -126,6 +126,14 @@ In this loop at *0x8ca* we find "`call 0xdde`".
 The usb handler function seems to be operating like a _state-machine_, and the current state is stored in *0x0073*.
 Upon receiving our usb packet, we assume this state to be *0x00*.
 
+|| 0x0073 - States ||||
+|| 0x00 || Ready ||
+|| 0x01 || Prepared Dev-to-Host struct ||
+|| 0x02 || Prepared Host-to-Dev struct ||
+|| 0x03 || _Unknown_ ||
+|| 0x04 || Some kind of error ||
+|| 0x05 || (Possibly?) Waiting for more data ||
+
 The current state is checked at *0xdf7* if the current state is *0x00*, the device will jump to *0xdfc*. Here the device does the first actual check to see if it has received any usb data. This is done by checking *Bit 7* of *Port 0x1518*. If this bit is *CLEAR*, the function will return to the mainloop after some cleanup.
 
 Now, after we have sent our data, this bit will be *SET*, and the device will continue at *0xe04*. After loading register *`r16`*,*`r17`* with the magic number _0x0008_, and register *`r18`*,*`r19`* with _0x02d8_ we call function *0x1116*.
@@ -174,6 +182,32 @@ Here we check to see if the state is _0x04_ which is only set if there is someth
 
 Well, we are still at state _0x02_, so we will take the jump at *0xef2*, and get to the check at *0xefa*. Here we check if the state is _0x01_, which we know it's not, so we end up at *0x1012*. We see that the state is _0x02_, and this takes us to *0x101c*.
 
-  22. July 2012
+=== 0x101c ===
+Since this part of the function is used for both _Vendor_ & _Standard_ requests, the first lines of this function will compare the the 16bit value in the `wLength` field of the URB-Setup struct to the size of the data that is stored in *0x01C5*. Since we already set these two values to be the same in the function at *0x3c2*, we will take the jump at *0x1030*, and end up at *0x1038*.
+
+We load registers *`r20`*,*`r21`* & *`r22`*,*`r23`* with the `wLength`value of the URB-Setup struct. Then we wait at *0x1044* until *Bit 7* of *0x1518* is set.
+This is the beginning of a data copying loop.
+
+We load the size of the Data struct we prepared in the function at *0x3c2* into registers r24,r25. (That is at this time the same as the `wLength` value from the URB-Setup struct we received from the Host.)
+
+At *0x105a* we take the jump because the size we are receiving from the host (2 Bytes) is less than 64 bytes. This brings us to *0x10b2*.
+
+We setup register r16,r17 & r18,r19 with the arguments needed to call the function at *0x1116* and call the function to copy 2 Bytes from  *0x2000* to *0x01c5*. We have now loaded `0x01` & `0x05` into `0x01c5` & `0x01c6`.
+
+At *0x10c4* we add the size of our data to the 16bit value stored in *0x02ee & 0x02ef*. This number now becomes 2 since we set it to zero in the function at *0x3c2*.
+We *CLEAR Bit 7* of *0x1518* to notify the device that we have copied data out of *0x2000*, and it can receive more data.
+Then at *0x10ea* we check if we should be expecting more data from the host by comparing *0x02ee* & *0x02ef* with the value `wLength`. Since both these numbers are 2, we break out of the loop and continue executing at *0x10fa*.
+
+We have now copied the URB-Setup struct to *0x02D8* -> *0x02DF*, and our two data bytes *0x01* & *0x05* to *0x1c5* -> *0x01c6*. We have the size of this data in *0x02F0* -> *0x02F1*, and we have a pointer to this data in *0x02EC* -> *0x02ED*.
+
+=== 0x10fa ===
+Here, we set the state of the parser *0x0073* to 0. This means that we have copied all data out of the usb-bus and the usb-parser can wait for a new usb-message.
+
+At the moment i cannot understand the reason for the *AND* instruction at *0x1100*, this instruction will always return *0x00* since we already set r2 to zero, and it's just and'ed with it self. This also means that we will never take the branch at *0x1102*, so we just continue executing at *0x1104*.
+
+We check *Bit 7* of *0x02d*, that is the URB-Setup structs `bmRequestType`.
+Since we are handeling a Host-to-Dev message, this bit is indeed cleared, so we skip the RJMP instruction, and end up at *0x110c* with a call to *0x400*
+
+  02. August 2012
   To be continued
   --Jonarne
