@@ -203,7 +203,7 @@ We have now copied the URB-Setup struct to *0x02D8* -> *0x02DF*, and our two dat
 === 0x10fa ===
 Here, we set the state of the parser *0x0073* to 0. This means that we have copied all data out of the usb-bus and the usb-parser can wait for a new usb-message.
 
-At the moment i cannot understand the reason for the *AND* instruction at *0x1100*, this instruction will always return *0x00* since we already set r2 to zero, and it's just and'ed with it self. This also means that we will never take the branch at *0x1102*, so we just continue executing at *0x1104*.
+At the moment i cannot understand the reason for the *AND* instruction at *0x1100*, this instruction will always return *0x00* since we already set !r2 to zero, and it's just and'ed with it self. This also means that we will never take the branch at *0x1102*, so we just continue executing at *0x1104*.
 
 We check *Bit 7* of *0x02d*, that is the URB-Setup structs `bmRequestType`.
 Since we are handeling a Host-to-Dev message, this bit is indeed cleared, so we skip the RJMP instruction, and end up at *0x110c* with a call to *0x400*
