@@ -108,13 +108,18 @@ Let's assume the we send this usb packet from the host computer:
         wIndex: 0
         wLength: 2
     Leftover Capture Data: 0105
-
- 0000  00 4f a0 7f 00 88 ff ff 53 02 00 4e 02 00 00 00   .O......S..N....
-0010  e8 78 dc 4e 00 00 00 00 ce 6d 01 00 8d ff ff ff   .x.N.....m......
-0020  02 00 00 00 02 00 00 00 40 01 01 00 00 00 02 00   ........@.......
-0030  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
-0040  01 05
 </pre>
+
+==== URB-Setup bytes: ====
+{{{
+    0x40 0x01 0x01 0x00 0x00 0x00 0x02 0x00
+}}}
+
+==== URB-Data bytes: =====
+{{{
+    0x01 0x05
+}}}
+
 
 The `URB Setup` is a defined standard of the USB Protocol
 
