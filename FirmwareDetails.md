@@ -188,11 +188,11 @@ Since this part of the function is used for both _Vendor_ & _Standard_ requests,
 We load registers *`r20`*,*`r21`* & *`r22`*,*`r23`* with the `wLength`value of the URB-Setup struct. Then we wait at *0x1044* until *Bit 7* of *0x1518* is set.
 This is the beginning of a data copying loop.
 
-We load the size of the Data struct we prepared in the function at *0x3c2* into registers r24,r25. (That is at this time the same as the `wLength` value from the URB-Setup struct we received from the Host.)
+We load the size of the Data struct we prepared in the function at *0x3c2* into registers *`r24`*,*`r25`*. (That is at this time the same as the `wLength` value from the URB-Setup struct we received from the Host.)
 
 At *0x105a* we take the jump because the size we are receiving from the host (2 Bytes) is less than 64 bytes. This brings us to *0x10b2*.
 
-We setup register r16,r17 & r18,r19 with the arguments needed to call the function at *0x1116* and call the function to copy 2 Bytes from  *0x2000* to *0x01c5*. We have now loaded `0x01` & `0x05` into `0x01c5` & `0x01c6`.
+We setup register *`r16`*,*`r17`* & *`r18`*,*`r19`* with the arguments needed to call the function at *0x1116* and call the function to copy 2 Bytes from  *0x2000* to *0x01c5*. We have now loaded `0x01` & `0x05` into `0x01c5` & `0x01c6`.
 
 At *0x10c4* we add the size of our data to the 16bit value stored in *0x02ee & 0x02ef*. This number now becomes 2 since we set it to zero in the function at *0x3c2*.
 We *CLEAR Bit 7* of *0x1518* to notify the device that we have copied data out of *0x2000*, and it can receive more data.
