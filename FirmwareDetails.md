@@ -148,7 +148,7 @@ Now, after we have sent our data, this bit will be *SET*, and the device will co
 === 0x1116 ===
 This function takes the two 16 bit numbers as arguments, and copy *`r16`*,*`r17`*(_8_) bytes of data from address *0x2000* to the address pointed at by *`r18`*,*`r19`* (_0x02d8_).
 
-The data we are copying is the whole [#URB-Setup-bytes: URB Setup] struct that we received from the host, so a part of the device memory should look like this when this function returns:
+The data we are copying is the whole [#URB-Setup_bytes: URB Setup] struct that we received from the host, so a part of the device memory should look like this when this function returns:
 ||`bmRequestType`||`bRequest`||`wValue(LOW)`||`wValue(HIGH)`||`wIndex(LOW)`||`wIndex(HIGH)`||`wLength(LOW)`||`wLength(HIGH)`||
 ||0x02d8||0x02d9||0x02da||0x02db||0x02dc||0x02dd||0x02de||0x02df||
 ||  0x40||  0x01||  0x01||  0x00||  0x00||  0x00||  0x02||  0x00||
