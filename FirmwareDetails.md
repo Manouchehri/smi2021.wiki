@@ -136,7 +136,7 @@ Upon receiving our usb packet, we assume this state to be *0x00*.
 
 The current state is checked at *0xdf7* if the current state is *0x00*, the device will jump to *0xdfc*. Here the device does the first actual check to see if it has received any usb data. This is done by checking *Bit 7* of *Port 0x1518*. If this bit is *CLEAR*, the function will return to the mainloop after some cleanup.
 
-Now, after we have sent our data, this bit will be *SET*, and the device will continue at *0xe04*. After loading register *`r16`*,*`r17`* with the magic number _0x0008_, and register *`r18`*,*`r19`* with _0x02d8_ we call function *0x1116*.
+Now, after we have sent our data, this bit will be *SET*, and the device will continue at *0xe04*. After loading register *`r16`*,*`r17`* with the magic number _0x0008_, and register *`r18`*,*`r19`* with _0x02d8_ we call function [FirmwareDetails#0x1116 0x1116].
 
 === 0x1116 ===
 This function takes the two 16 bit numbers as arguments, and copy *`r16`*,*`r17`*(_8_) bytes of data from address *0x2000* to the address pointed at by *`r18`*,*`r19`* (_0x02d8_).
