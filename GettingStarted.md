@@ -7,7 +7,7 @@
 = Prerequisites =
 
   * GNU/Linux. 
-  * USB 2.0 capable USB port. USB 1.1 will not work (it's too slow).
+  * USB 2.0 capable USB port. USB 1.1 will not work (it's too slow, for one thing).
   * Somagic variant of the EasyCAP. To determine that: plug in the EasyCAP, run "`lsusb`", and verify "`1c88:0007 Somagic, Inc.`"
   * _EasyCAP USB 2.0 Video Adapter with Audio_ or _EasyCAP002 4-Channel USB 2.0 DVR_ installation CD-ROM.
 
@@ -31,7 +31,8 @@ Go to the [http://code.google.com/p/easycap-somagic-linux/downloads/list Downloa
   # Unpack the source package with "`tar xvf somagic-easycap_`_VERSION_`.tar.gz`".
   # Change to the source directory
   # See the README file for additional instructions.
-  # Run "`make && sudo make install`".
+  # Run "`make`".
+  # Run as root "`make install`".
 
 == somagic-capture-tools source package ==
 
@@ -39,7 +40,8 @@ Go to the [http://code.google.com/p/easycap-somagic-linux/downloads/list Downloa
   # Unpack the source package with "`tar xvf somagic-easycap-tools_`_VERSION_`.tar.gz`".
   # Change to the source directory
   # See the README file for additional instructions.
-  # Run "`make && sudo make install`".
+  # Run "`make`".
+  # Run as root "`make install`".
 
 = Downloading git sources =
 
@@ -53,7 +55,7 @@ Go to the [http://code.google.com/p/easycap-somagic-linux/downloads/list Downloa
 
   # Using wine, run "`Drivers/Setup.exe`" (or sometimes "`Driver/Setup.exe`"), on the EasyCAP installation CD. For the EasyCAP DC60, this should create a file named "`Program Files/Common Files/Somagic/SmiUsbGrabber3C/xp/SmiUsbGrabber3C.sys`". For EasyCAP002 this should create a file named either "`Program Files/Common Files/Somagic/SmiUsbGrabber3E/xp/SmiUsbGrabber3E.sys`" or "`Program Files/Common Files/Somagic/SmiUsbGrabber3F/xp/SmiUsbGrabber3F.sys`". 
   # Run "`cp ~/.wine/drive_c/Program\ Files/Common\ Files/Somagic/SmiUsbGrabber3*/xp/SmiUsbGrabber3*.sys SmiUsbGrabber.sys`".
-  # Run "`sudo somagic-extract-firmware SmiUsbGrabber.sys`", to create "`/lib/firmware/somagic_firmware.bin`".
+  # Run as root "`somagic-extract-firmware SmiUsbGrabber.sys`", to create "`/lib/firmware/somagic_firmware.bin`".
 
 = Performing user space capture = 
   
