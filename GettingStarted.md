@@ -4,9 +4,15 @@
 
 <wiki:toc max_depth="2" />
 
+
+=Getting Help or Contributing=
+Go here: http://code.google.com/p/easycap-somagic-linux/#Getting_Help_or_Contributing
+
+Please note that comments added to this wiki page are not actively monitored. 
+
 = Prerequisites =
 
-  * GNU/Linux. 
+  * GNU/Linux. There has also been success with OS X, see here: http://code.google.com/p/easycap-somagic-linux/issues/detail?id=7
   * USB 2.0 capable USB port. USB 1.1 will not work (it's too slow, for one thing).
   * Somagic variant of the EasyCAP. To determine that: plug in the EasyCAP, run "`lsusb`", and verify "`1c88:0007 Somagic, Inc.`"
   * _EasyCAP USB 2.0 Video Adapter with Audio_ or _EasyCAP002 4-Channel USB 2.0 DVR_ installation CD-ROM.
