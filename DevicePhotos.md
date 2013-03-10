@@ -14,6 +14,13 @@ http://lh6.googleusercontent.com/-lD3DD_4oh5I/T7qeyPGpkAI/AAAAAAAADUo/7tBfAxM0bK
 http://lh3.googleusercontent.com/-9Ph65Hq-z7o/T7nPkL2hqQI/AAAAAAAADUg/dscKlDhz0Mc/s0-d/2012-05-20%2B16.00.19.jpg
 http://lh3.googleusercontent.com/-4Z84ZRb3CsU/T7nPvsJK98I/AAAAAAAADUk/urYDsVvlSBo/s1149/2012-05-20%2B16.01.38.jpg
 
+= EzCAP USB 2.0 =
+Status: somagic-init is unnecessary, somagic-capture works.
+
+http://img.ie/5uqg1.jpg
+http://img.ie/d03t0.jpg
+http://www.foxtechfpv.com/new-ezcap-usb-20-video-capture-adapter-for-xp-vista-7-p-411.html
+
 = EasyCAP002 =
 Status: somagic-init works, somagic-capture works, but does not provide full device functionality.
 
