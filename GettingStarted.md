@@ -7,9 +7,9 @@
 
 =Getting help=
 
-Go here: http://code.google.com/p/easycap-somagic-linux/#Getting_Help_or_Contributing
+Go here: http://code.google.com/p/easycap-somagic-linux/#Getting_help_or_contributing
 
-Please note that comments added to this wiki page are not actively monitored. 
+*NOTE*: Comments added to this wiki page are not actively monitored. 
 
 =Prerequisites=
 
