@@ -5,7 +5,7 @@
 <wiki:toc max_depth="2" />
 
 
-=Getting Help or Contributing=
+=Getting Help=
 Go here: http://code.google.com/p/easycap-somagic-linux/#Getting_Help_or_Contributing
 
 Please note that comments added to this wiki page are not actively monitored. 
