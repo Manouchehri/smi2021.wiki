@@ -60,6 +60,6 @@ Go to the [http://code.google.com/p/easycap-somagic-linux/downloads/list Downloa
 = Performing user space capture = 
   
   # Plug in the EasyCAP device.
-  # Run "`somagic-init`" to initialize the EasyCAP device, which changes its USB id. If there is no output, initialization was successful. However, to manually verify whether initialization was successful, re-run "`somagic-init`" or check "`lsusb`" for the new id "`1c88:003c Somagic, Inc`" (EasyCAP DC60), "`1c88:003e Somagic, Inc`" (EasyCAP002), or "`1c88:003f Somagic, Inc`" (EasyCAP002). You can also run "`somagic-capture --test-only`" and check for a return code of 0 with "`echo $?`". 
-  # Activate your video source and ensure video is connected, either via CVBS (composite) or S-VIDEO (EasyCAP DC60), or via "2" (EasyCAP002).
+  # Run "`somagic-init`" to initialize the EasyCAP device, which changes its USB id. This step is not necessary for the EzCAP USB 2.0, which is automatically initialized. If there is no output, initialization was successful. However, to manually verify whether initialization was successful, re-run "`somagic-init`" or check "`lsusb`" for the new id "`1c88:003c Somagic, Inc`" (EasyCAP DC60), "`1c88:003e Somagic, Inc`" (EasyCAP002), or "`1c88:003f Somagic, Inc`" (EasyCAP002). You can also run "`somagic-capture --test-only`" and check for a return code of 0 with "`echo $?`". 
+  # Activate your video source and ensure video is connected, either via CVBS/composite (any device), or S-VIDEO (EasyCAP DC60 or EzCAP USB 2.0). For the EasyCAP002 the correct plug may vary. First try "2", then "3".
   # Choose and run a usage example from "`man somagic-capture`".
