@@ -43,13 +43,14 @@ Go to the [http://code.google.com/p/easycap-somagic-linux/downloads/list Downloa
   # Run "`make`".
   # Run as root "`make install`".
 
-= Downloading git sources =
+= Downloading and building git sources =
 
   # Install the following programs and libraries: git, make, gcc, libusb-1.0-0 (and development headers), libgcrypt11 (and development headers), wine, mplayer, lsusb. If you are running Debian or Ubuntu, install the following packages: git, build-essential, libusb-1.0-0-dev, libgcrypt11-dev, wine, mplayer, and usbutils. 
   # For Debian package building, additionally install the devscripts and debhelper packages.
   # Go to the directory where you want the source tree, then run "`git clone https://code.google.com/p/easycap-somagic-linux/`". 
   # If you have git commit access, update your ~/.netrc and ~/.gitconfig files, as appropriate.
-  # To update the git tree in the future, use "`git pull"`.  
+  # To update the git tree in the future, use "`git pull"`.
+  # Run "`./build_packages 1.1`" from the git root directory to build Debian packages.
 
 = Extracting firmware =
 
