@@ -57,11 +57,11 @@ Go to the [http://code.google.com/p/easycap-somagic-linux/downloads/list Downloa
   # Go to the directory where you want the source tree, then run "`git clone https://code.google.com/p/easycap-somagic-linux/`". 
   # If you have git commit access, update your ~/.netrc and ~/.gitconfig files, as appropriate.
   # To update the git tree in the future, use "`git pull"`.
-  # Run "`./build_packages 1.1`" from the git root directory to build Debian packages.
+  # Run "`./build_packages 1.1`" from the source tree root directory to build Debian packages.
 
 =Extracting firmware=
 
-  # Please do not ask for or provide links to the copyrighted firmware. It might be available online, try a web search.
+  # Please do not ask for or provide links to the copyrighted firmware. If you don't have your driver CD, you might be able to find the firmware online via a web search.
   # Using wine, run "`Drivers/Setup.exe`" (or sometimes "`Driver/Setup.exe`"), on the EasyCAP installation CD. For the EasyCAP DC60, this should create a file named "`Program Files/Common Files/Somagic/SmiUsbGrabber3C/xp/SmiUsbGrabber3C.sys`". For EasyCAP002 this should create a file named either "`Program Files/Common Files/Somagic/SmiUsbGrabber3E/xp/SmiUsbGrabber3E.sys`" or "`Program Files/Common Files/Somagic/SmiUsbGrabber3F/xp/SmiUsbGrabber3F.sys`". 
   # Run "`cp ~/.wine/drive_c/Program\ Files/Common\ Files/Somagic/SmiUsbGrabber3*/xp/SmiUsbGrabber3*.sys SmiUsbGrabber.sys`".
   # Run as root "`somagic-extract-firmware SmiUsbGrabber.sys`", to create "`/lib/firmware/somagic_firmware.bin`".
