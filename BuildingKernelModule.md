@@ -136,7 +136,7 @@ This will eat all resources, and speed up the compile.
 
 Now, just wait, and hope you've done everything correct (and that I didn't forget anything).
 
-When the compile ends, and there are now errors, we install the modules.
+When the compile ends, and there are no errors, we install the modules.
 {{{
 sudo make modules_install
 }}}
