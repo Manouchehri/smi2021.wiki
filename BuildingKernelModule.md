@@ -2,7 +2,7 @@
 
 = Introduction =
 
-This document is an attempt to describe how to build and install the kernel module for the EasyCap device.
+This document is an attempt to describe how to build and install the kernel module for the `EasyCap` device.
 If you encounter any problems, please direct your questions to the easycap-somagic mailing-list.
 
 = Prerequisites =
@@ -15,7 +15,7 @@ You will of course also need:
   * wget
   * VLC (for testing the device)
   * available hard-disk space for the kernel tree
-  * The firmware for your EasyCap device installed in /lib/firmware
+  * The firmware for your `EasyCap` device installed in /lib/firmware
 
 The firmware should be called `smi2021_3c.bin` where `3c` should be exchanged for your version of the device.
 
@@ -69,7 +69,7 @@ git am smi2021v3.patch
 
 If you didn't get any error messages, the smi2021 driver should now be added to your kernel source-tree. You can confirm this by checking if you have a folder called smi2021 under `drivers/media/usb/`
 
-If you downloaded the media-tree, you can now skip to BuildingKernelModule#Compile_the_Kernel.
+If you downloaded the media-tree, you can now skip to BuildingKernelModule#Compile
 
 == Add supporting modules ==
 
@@ -101,7 +101,7 @@ git am saa7115-000*
 This should apply all three or six patches.
 You are now ready to compile the kernel.
 
-== Compile the Kernel ==
+== Compile ==
 
 First, we copy the configuration of your current kernel.
 {{{
