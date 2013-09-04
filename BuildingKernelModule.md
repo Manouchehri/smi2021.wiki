@@ -75,7 +75,7 @@ If you downloaded the media-tree, you can now skip to BuildingKernelModule#Compi
 
 *You can skip this paragraph if you downloaded the media-master tree in the start of this howto*
 
-The smi2021 driver is depending on the saa7113 module.
+The smi2021 driver is depending on the saa7115 module.
 I had to add some changes to that module to make the driver work.
 We will have to download and install 3 or 6 more patches before we can build the kernel.
 
@@ -196,7 +196,7 @@ This is how you just compile the module, without having to compile the whole ker
 
 First you will need to patch your kernel tree with the _smi2021v3.patch_, and the three or six _saa7115_ patches as described above.
 
-Then you will have to build both the _saa7113_ module and the _smi2021_ module.
+Then you will have to build both the _saa7115_ module and the _smi2021_ module.
 These commands are typed when you are in the root of the kernel-source tree.
 {{{
 make M=drivers/media/i2c modules
@@ -209,11 +209,8 @@ sudo /sbin/insmod drivers/media/i2c/saa7115.ko
 sudo /sbin/insmod drivers/media/usb/smi2021/smi2021.ko
 }}}
 
-If you get errors about missing symbols when calling
-{{{
-sudo /sbin/insmod drivers/media/i2c/saa7115.ko
-}}}
-This is probably because the saa7115 module needs some other modules that aren't loaded yet. We can force them to be loaded if do this before the `insmod saa7115` command:
+If you get errors about missing symbols when trying to _insmod_ the saa7115 module,
+this is probably because the saa7115 module needs some other modules that aren't loaded yet. We can force them to be loaded if do this before the `insmod saa7115` command:
 {{{
 sudo /sbin/modprobe saa7115
 sudo /sbin/rmmod saa7115
