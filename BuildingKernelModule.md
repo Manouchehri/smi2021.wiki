@@ -184,11 +184,12 @@ grub2-mkconfig should detect the new kernel and add it to the configurations.
 You can now reboot your computer.
 Make sure you select the correct kernel from the grub menu.
 
-After the computer has booted, you can insert your *EasyCap* device, and you should see a message like this in the kernel log (`dmesg`):
+After the computer has booted, you can insert your `EasyCap` device, and you should see a message like this in the kernel log (`dmesg`):
 
 smi2021 2-1.1:1.0: Somagic Easy-Cap Video Grabber
 
 = Compile smi2021 module only =
+
 This is how you just compile the module, without having to compile the whole kernel.
 
 *This will only work if the kernel source-tree is the same version as the kernel you are currently running*
@@ -218,7 +219,7 @@ sudo /sbin/modprobe saa7115
 sudo /sbin/rmmod saa7115
 }}}
 
-You should now be able to insert your EasyCap, and you will see this line in your kernel log:
+You should now be able to insert your `EasyCap`, and you will see this line in your kernel log:
 
 smi2021 2-1.1:1.0: Somagic Easy-Cap Video Grabber
 
