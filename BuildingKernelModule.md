@@ -150,6 +150,8 @@ This should complete in a few minutes, and then we are ready to install the kern
 The kernel binary is hidden in `arch/x86/boot/` and is called bzImage.
 Grub-conf needs this file to have a specific name.
 
+*The version numbers we add to the files should of course be changed so they match the version of the kernel you are compiling 3.11.0-rc7 is just an example*
+
 First we copy this file to the current directory so we can rename it.
 {{{
 cp arch/x86/boot/bzImage .
@@ -182,7 +184,7 @@ grub2-mkconfig should detect the new kernel and add it to the configurations.
 You can now reboot your computer.
 Make sure you select the correct kernel from the grub menu.
 
-After the computer has booted, you can insert your EasyCap device, and you should see a message like this in the kernel log (`dmesg`):
+After the computer has booted, you can insert your *EasyCap* device, and you should see a message like this in the kernel log (`dmesg`):
 
 smi2021 2-1.1:1.0: Somagic Easy-Cap Video Grabber
 
