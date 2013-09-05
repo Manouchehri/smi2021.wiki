@@ -51,7 +51,7 @@ This will download the whole kernel, and also the media-tree into a directory ca
 I've submitted the latest driver module verison to the linux-media mailing-list on September 9th 2013.
 This is added to linuxtv.org's patchwork. We just download the patch from there:
 {{{
-wget --no-check-certificate https://patchwork.linuxtv.org/patch/20010/mbox/ -O test.patch
+wget --no-check-certificate https://patchwork.linuxtv.org/patch/20010/mbox/ -O smi2021v3.patch
 }}}
 
 You can also download the file from a web-browser, visit this link:
