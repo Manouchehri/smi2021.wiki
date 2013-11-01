@@ -9,7 +9,9 @@
 
 Go here: http://code.google.com/p/easycap-somagic-linux/#Getting_help_or_contributing
 
-*NOTE*: Comments added to this wiki page are not actively monitored. 
+*NOTE*: Comments added to this wiki page are not actively monitored.
+
+*NOTE*: To get the device to appear in /dev, so you can use it with `Video4Linux` enabled applications, you will need to use the kernel module see BuildingKernelModule
 
 =Prerequisites=
 
