@@ -17,7 +17,7 @@ You will of course also need:
   * available hard-disk space for the kernel tree
   * The firmware for your `EasyCap` device installed in /lib/firmware
 
-The firmware should be called `smi2021_3c.bin` where `3c` should be exchanged for your version of the device.
+*NOTE FOR FIRMWARE*: The firmware should be called `smi2021_3c.bin` where `3c` should be exchanged for your version of the device.
 
 = Documentation =
 
