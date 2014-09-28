@@ -5,6 +5,15 @@
 This document is an attempt to describe how to build and install the kernel module for the `EasyCap` device.
 If you encounter any problems, please direct your questions to the easycap-somagic mailing-list.
 
+*UPDATED Sunday 28. Sept. 2014*
+
+This page is outdated!
+I'm in the process of uploading my kernel-repo to github.
+You can find it here:
+https://github.com/jonjonarnearne/smi2021
+
+When the upload is done, you can clone the repo and just skip to [BuildingKernelModule#Compile]
+
 = Prerequisites =
 
 All developement and testing of this driver has been done on a computer running OpenSUSE. If you are running another distribution, you'll have to figure out how to install a custom built kernel in your distribution to install the driver.
