@@ -110,6 +110,15 @@ git am saa7115-000*
 ```
 
 This should apply all three or six patches.
+
+**In module source code hardcoded kernel version check**.
+
+If you **apply patch - remove** that **check** from `smi2021_main.c` string 40-42:
+```
+#if LINUX_VERSION_CODE < KERNEL_VERSION(3, 12, 0)
+# error We only support 3.12 and above series kernels
+#endif
+```
 You are now ready to compile the kernel.
 
 ## Compile
